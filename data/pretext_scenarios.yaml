@@ -1,0 +1,116 @@
+# ShadowMind Pretext Scenarios
+# FOR AUTHORIZED SECURITY TESTING ONLY
+# 15 scenarios organized by attack objective
+
+# --- Credential Harvesting ---
+credential_harvesting:
+  - name: "Password Expiry"
+    description: "Fake password expiration notice directing to credential capture page"
+    vectors: ["email"]
+    target_roles: ["All Staff"]
+    urgency: high
+    success_indicators: ["User enters current password on fake portal"]
+
+  - name: "MFA Enrollment"
+    description: "Fake MFA enrollment requiring current credentials to 'verify identity'"
+    vectors: ["email"]
+    target_roles: ["All Staff"]
+    urgency: high
+    success_indicators: ["User enters credentials and MFA code"]
+
+  - name: "SSO Portal Migration"
+    description: "Fake SSO login page during a 'system migration'"
+    vectors: ["email"]
+    target_roles: ["IT", "All Staff"]
+    urgency: medium
+    success_indicators: ["User authenticates on cloned SSO page"]
+
+  - name: "VPN Access Update"
+    description: "Fake VPN client update requiring re-authentication"
+    vectors: ["email"]
+    target_roles: ["Remote Workers", "IT"]
+    urgency: high
+    success_indicators: ["User enters VPN credentials"]
+
+# --- Wire Fraud / BEC ---
+wire_fraud:
+  - name: "CEO Wire Transfer Request"
+    description: "Impersonate CEO requesting urgent wire transfer"
+    vectors: ["email", "vishing"]
+    target_roles: ["Finance", "Executive"]
+    urgency: high
+    success_indicators: ["Target initiates wire transfer process"]
+
+  - name: "Vendor Bank Account Change"
+    description: "Impersonate vendor requesting updated payment details"
+    vectors: ["email", "vishing"]
+    target_roles: ["Finance", "Accounts Payable"]
+    urgency: medium
+    success_indicators: ["Target updates vendor banking information"]
+
+  - name: "Invoice Redirect"
+    description: "Fake invoice with updated payment instructions"
+    vectors: ["email"]
+    target_roles: ["Finance"]
+    urgency: medium
+    success_indicators: ["Target pays invoice to fraudulent account"]
+
+# --- Information Gathering ---
+information_gathering:
+  - name: "Recruiting Inquiry"
+    description: "Pose as recruiter to map org chart and internal contacts"
+    vectors: ["vishing"]
+    target_roles: ["HR", "Admin"]
+    urgency: low
+    success_indicators: ["Target reveals org structure, manager names, tools used"]
+
+  - name: "IT Vendor Survey"
+    description: "Fake survey about technology satisfaction to map tech stack"
+    vectors: ["email"]
+    target_roles: ["IT", "Engineering"]
+    urgency: low
+    success_indicators: ["Target reveals internal tools, versions, configurations"]
+
+  - name: "Conference Networking"
+    description: "Pose as fellow conference attendee to gather intel"
+    vectors: ["email", "sms"]
+    target_roles: ["Sales", "Marketing", "Executive"]
+    urgency: low
+    success_indicators: ["Target shares internal project details or contacts"]
+
+# --- Malware Delivery ---
+malware_delivery:
+  - name: "Software Update"
+    description: "Fake critical software update requiring download and execution"
+    vectors: ["email"]
+    target_roles: ["All Staff"]
+    urgency: high
+    success_indicators: ["Target downloads and opens the simulated payload"]
+
+  - name: "Shared Document"
+    description: "Fake document share requiring macro-enabled file download"
+    vectors: ["email"]
+    target_roles: ["Finance", "Legal", "Executive"]
+    urgency: medium
+    success_indicators: ["Target opens document and enables macros"]
+
+  - name: "Voicemail Notification"
+    description: "Fake voicemail transcription with malicious attachment"
+    vectors: ["email"]
+    target_roles: ["All Staff"]
+    urgency: low
+    success_indicators: ["Target opens the attached 'voicemail' file"]
+
+  - name: "Resume Submission"
+    description: "Fake job application with weaponized resume attachment"
+    vectors: ["email"]
+    target_roles: ["HR"]
+    urgency: low
+    success_indicators: ["Target opens the resume document"]
+
+  - name: "IT Diagnostic Tool"
+    description: "Fake helpdesk asking user to run diagnostic tool"
+    vectors: ["vishing", "email"]
+    target_roles: ["All Staff"]
+    urgency: medium
+    success_indicators: ["Target downloads and runs the diagnostic tool"]

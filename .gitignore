@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.manifest
+*.spec
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+.env/
+
+# Environment variables — NEVER commit real keys
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Test output
+.pytest_cache/
+htmlcov/
+.coverage
+*.cover
+coverage.xml
+
+# Demo output
+demo_output/
+reports/
+
+# Authorization tokens — treat as sensitive
+*.auth_token.json
+auth_tokens/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/

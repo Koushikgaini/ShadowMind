@@ -1,0 +1,72 @@
+{
+  "financial_services": {
+    "avg_click_rate": 0.18,
+    "avg_report_rate": 0.28,
+    "avg_submission_rate": 0.08,
+    "avg_ignore_rate": 0.54,
+    "notes": "Heavily regulated, frequent security training"
+  },
+  "healthcare": {
+    "avg_click_rate": 0.28,
+    "avg_report_rate": 0.15,
+    "avg_submission_rate": 0.14,
+    "avg_ignore_rate": 0.43,
+    "notes": "High-pressure environment, many external communications"
+  },
+  "technology": {
+    "avg_click_rate": 0.22,
+    "avg_report_rate": 0.25,
+    "avg_submission_rate": 0.09,
+    "avg_ignore_rate": 0.44,
+    "notes": "Tech-savvy workforce, above-average security awareness"
+  },
+  "education": {
+    "avg_click_rate": 0.32,
+    "avg_report_rate": 0.12,
+    "avg_submission_rate": 0.16,
+    "avg_ignore_rate": 0.40,
+    "notes": "Open culture, high external communication volume"
+  },
+  "government": {
+    "avg_click_rate": 0.24,
+    "avg_report_rate": 0.22,
+    "avg_submission_rate": 0.10,
+    "avg_ignore_rate": 0.44,
+    "notes": "Mandatory security training, variable enforcement"
+  },
+  "retail": {
+    "avg_click_rate": 0.30,
+    "avg_report_rate": 0.14,
+    "avg_submission_rate": 0.15,
+    "avg_ignore_rate": 0.41,
+    "notes": "High turnover, many part-time staff with less training"
+  },
+  "manufacturing": {
+    "avg_click_rate": 0.27,
+    "avg_report_rate": 0.16,
+    "avg_submission_rate": 0.13,
+    "avg_ignore_rate": 0.44,
+    "notes": "Mix of office and floor workers, variable computer literacy"
+  },
+  "legal": {
+    "avg_click_rate": 0.20,
+    "avg_report_rate": 0.24,
+    "avg_submission_rate": 0.08,
+    "avg_ignore_rate": 0.48,
+    "notes": "Detail-oriented workforce, cautious by training"
+  },
+  "energy": {
+    "avg_click_rate": 0.25,
+    "avg_report_rate": 0.18,
+    "avg_submission_rate": 0.12,
+    "avg_ignore_rate": 0.45,
+    "notes": "Critical infrastructure awareness, OT/IT divide"
+  },
+  "nonprofit": {
+    "avg_click_rate": 0.34,
+    "avg_report_rate": 0.10,
+    "avg_submission_rate": 0.17,
+    "avg_ignore_rate": 0.39,
+    "notes": "Limited security budgets, trusting culture"
+  }
+}

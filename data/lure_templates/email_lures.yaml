@@ -1,0 +1,328 @@
+# ShadowMind Email Lure Templates
+# FOR AUTHORIZED SECURITY TESTING ONLY
+# 20 templates organized by pretext category
+
+it_password_reset:
+  category: IT
+  subject: "Action Required: Your {org_name} password expires in 24 hours"
+  from_name: "{org_name} IT Security"
+  body: |
+    Dear {target_name},
+
+    Our security monitoring systems have detected that your {org_name} account
+    password is scheduled to expire within the next 24 hours.
+
+    To maintain uninterrupted access to {tool_1} and other {org_name} systems,
+    please update your password immediately using the secure portal below.
+
+    If you do not update your password within 24 hours, your account will be
+    temporarily suspended pending verification.
+
+    Best regards,
+    IT Security Team
+  cta: "Update Password Now"
+  urgency: high
+
+it_mfa_enrollment:
+  category: IT
+  subject: "Mandatory: MFA Enrollment Required by {deadline}"
+  from_name: "{org_name} IT Security"
+  body: |
+    Hi {target_name},
+
+    {org_name} is upgrading our authentication systems as part of our zero-trust
+    security initiative. All employees must enroll in our new Multi-Factor
+    Authentication (MFA) system by {deadline}.
+
+    Accounts that have not completed enrollment will require in-person IT
+    verification, which may take 3-5 business days.
+
+    IT Security Team
+  cta: "Enroll in MFA Now"
+  urgency: high
+
+it_software_update:
+  category: IT
+  subject: "Critical Security Patch — Immediate Action Required"
+  from_name: "{org_name} IT Operations"
+  body: |
+    Dear {target_name},
+
+    A critical security vulnerability has been identified in {tool_1}. All users
+    must install the emergency patch within the next 4 hours to prevent potential
+    data exposure.
+
+    Click below to download and apply the patch. You will need to re-enter your
+    credentials to verify your identity.
+
+    IT Operations
+  cta: "Install Security Patch"
+  urgency: high
+
+hr_benefits_enrollment:
+  category: HR
+  subject: "FINAL REMINDER: Benefits Enrollment Closes Tomorrow"
+  from_name: "{org_name} HR Department"
+  body: |
+    Hi {target_name},
+
+    Our records show that you have not yet completed your benefits enrollment
+    for the upcoming year. Enrollment closes tomorrow at 5:00 PM.
+
+    Employees who do not complete enrollment will be defaulted to the basic
+    coverage plan.
+
+    Thank you,
+    HR Benefits Team
+  cta: "Complete Benefits Enrollment"
+  urgency: high
+
+hr_policy_update:
+  category: HR
+  subject: "Updated Remote Work Policy — Digital Signature Required"
+  from_name: "{org_name} Human Resources"
+  body: |
+    Dear {target_name},
+
+    Please review and digitally sign the updated remote work policy effective
+    next month. All employees must acknowledge the new terms by end of week.
+
+    Log in to the HR portal to review and sign.
+
+    HR Department
+  cta: "Review & Sign Policy"
+  urgency: medium
+
+hr_survey:
+  category: HR
+  subject: "Employee Engagement Survey — Your Input Matters"
+  from_name: "{org_name} People & Culture"
+  body: |
+    Hi {target_name},
+
+    We're conducting our annual engagement survey and your responses are
+    important to us. The survey takes 5 minutes and is completely anonymous.
+
+    Please complete it by Friday.
+
+    People & Culture Team
+  cta: "Take the Survey"
+  urgency: low
+
+finance_invoice_approval:
+  category: Finance
+  subject: "Urgent: Invoice #{invoice_num} Requires Your Approval"
+  from_name: "{vendor_name} Accounts"
+  body: |
+    Dear {target_name},
+
+    Please find Invoice #{invoice_num} in the amount of ${amount} for services
+    rendered this month.
+
+    Note: Our banking details have recently been updated. Please ensure payment
+    is made to the new account on file.
+
+    Accounts Receivable
+    {vendor_name}
+  cta: "Review Invoice & Payment Details"
+  urgency: medium
+
+finance_wire_transfer:
+  category: Finance
+  subject: "Confidential: Wire Transfer Authorization Needed"
+  from_name: "{ceo_name}'s Office"
+  body: |
+    {target_name},
+
+    I need you to process an urgent wire transfer of ${amount} to a new vendor
+    account today. This is for the deal we discussed — please keep this
+    confidential until the announcement.
+
+    I'm in meetings all day. Please process and confirm via email.
+
+    {ceo_name}
+  cta: "View Wire Instructions"
+  urgency: high
+
+finance_expense_report:
+  category: Finance
+  subject: "Expense Report Rejected — Resubmission Required"
+  from_name: "{org_name} Finance"
+  body: |
+    Hi {target_name},
+
+    Your recent expense report has been flagged for review. Please log into
+    Concur to update the receipts and resubmit by end of day.
+
+    Finance Team
+  cta: "View Expense Report"
+  urgency: medium
+
+exec_board_document:
+  category: Executive
+  subject: "Confidential: Board Materials — Action Required"
+  from_name: "{ceo_name}'s Office"
+  body: |
+    {target_name},
+
+    At the request of {ceo_name}, I am sharing the attached confidential board
+    materials for your review ahead of Thursday's meeting.
+
+    The materials are protected and require re-authentication due to a portal
+    security update.
+
+    This communication is CONFIDENTIAL. Please do not forward.
+
+    Office of the CEO
+  cta: "Access Board Portal"
+  urgency: high
+
+exec_acquisition_news:
+  category: Executive
+  subject: "CONFIDENTIAL: Acquisition Update — Your Review Needed"
+  from_name: "{org_name} Corporate Development"
+  body: |
+    Dear {target_name},
+
+    The acquisition due diligence package is ready for your review. Given the
+    sensitivity of this transaction, please access via the secure portal only.
+
+    Corporate Development
+  cta: "Access Secure Document Portal"
+  urgency: high
+
+exec_confidential_document:
+  category: Executive
+  subject: "Shared Document: Strategic Plan FY2027 (Restricted)"
+  from_name: "{org_name} Strategy Office"
+  body: |
+    {target_name},
+
+    The strategic plan has been uploaded to the board portal. Please review
+    Section 4 before our Thursday call.
+
+    Access requires re-verification for security compliance.
+
+    Strategy Office
+  cta: "View Strategic Plan"
+  urgency: medium
+
+external_package_delivery:
+  category: External
+  subject: "Your package could not be delivered — Reschedule Now"
+  from_name: "Delivery Notification Service"
+  body: |
+    Dear {target_name},
+
+    We attempted to deliver a package to your address but were unable to
+    complete delivery. Please confirm your delivery preferences.
+
+    Tracking: PKG-{tracking_num}
+
+    Delivery Services
+  cta: "Reschedule Delivery"
+  urgency: medium
+
+external_account_verification:
+  category: External
+  subject: "Account Verification Required — Unusual Activity Detected"
+  from_name: "Security Alert"
+  body: |
+    Dear Customer,
+
+    We detected unusual sign-in activity on your account from an unrecognized
+    device. If this was not you, please verify your identity immediately.
+
+    Security Team
+  cta: "Verify Your Identity"
+  urgency: high
+
+external_subscription_renewal:
+  category: External
+  subject: "Your subscription expires tomorrow — Renew to avoid interruption"
+  from_name: "{tool_1} Support"
+  body: |
+    Hi {target_name},
+
+    Your {tool_1} subscription is expiring. Renew now to maintain access to
+    all features. Your team depends on uninterrupted service.
+
+    Support Team
+  cta: "Renew Subscription"
+  urgency: medium
+
+sales_hot_lead:
+  category: Sales
+  subject: "Hot Lead Alert: Enterprise Prospect Requested Demo"
+  from_name: "{org_name} Lead Router"
+  body: |
+    Hi {target_name},
+
+    A new enterprise prospect has requested an urgent demo. They are evaluating
+    solutions this week and specifically asked for you.
+
+    Click below to view the lead details and schedule the demo.
+
+    Lead Management System
+  cta: "View Lead Details"
+  urgency: high
+
+sales_crm_migration:
+  category: Sales
+  subject: "CRM Migration — Re-authenticate Before Friday"
+  from_name: "{org_name} IT"
+  body: |
+    Hi {target_name},
+
+    As part of our CRM migration, all sales team members need to re-authenticate
+    their accounts. Please log in below to migrate your pipeline data.
+
+    Accounts not migrated by Friday will lose historical data.
+
+    IT Team
+  cta: "Migrate CRM Account"
+  urgency: high
+
+marketing_social_verification:
+  category: Marketing
+  subject: "Social Media Account Verification Required"
+  from_name: "{org_name} Brand Security"
+  body: |
+    Hi {target_name},
+
+    We've detected a potential impersonation of {org_name}'s social media accounts.
+    Please verify your access to our official accounts immediately.
+
+    Brand Security Team
+  cta: "Verify Social Accounts"
+  urgency: medium
+
+legal_contract_signature:
+  category: Legal
+  subject: "Contract Amendment — Digital Signature Required by EOD"
+  from_name: "{org_name} Legal Operations"
+  body: |
+    Dear {target_name},
+
+    Please review and sign the attached contract amendment. The counterparty has
+    a hard deadline of end of business today.
+
+    Legal Operations
+  cta: "Review & Sign Contract"
+  urgency: high
+
+general_password_reset:
+  category: General
+  subject: "Security Alert: Your {org_name} Account — Immediate Action"
+  from_name: "{org_name} Security"
+  body: |
+    Dear {target_name},
+
+    A suspicious login attempt was detected on your {org_name} account.
+    For your protection, please reset your password immediately.
+
+    If you did not attempt to log in, click below to secure your account.
+
+    {org_name} Security Team
+  cta: "Secure Your Account"
+  urgency: high

@@ -1,0 +1,281 @@
+# ShadowMind Vishing Script Templates
+# FOR AUTHORIZED SECURITY TESTING ONLY
+# 10 vishing templates for security awareness simulation
+
+it_helpdesk:
+  scenario_name: "IT Helpdesk Impersonation"
+  objective: "Obtain MFA code or credentials"
+  opening_hook: >
+    Hi, this is {caller_name} from the {org_name} IT Security team. I'm calling
+    because our monitoring system flagged some unusual login activity on your
+    account and I need to verify a few things with you quickly.
+  pretext_narrative: >
+    We've detected what looks like an attempt to access your account from an
+    unrecognized device. It could be a false positive, but our protocol requires
+    us to verify your account before the system auto-locks it — which would
+    prevent you from working for up to 4 hours.
+  information_request: >
+    I just need to confirm your employee ID and I'll ask you to read me the
+    6-digit code from your authenticator app. That will let me verify the
+    login attempt matches your session.
+  contingency_branches:
+    target_asks_to_call_back: >
+      Of course, but the system may lock your account within 10 minutes.
+      Our direct number is (888) 555-0199. Ask for Security Operations.
+    target_refuses_to_share_code: >
+      I completely understand your caution — that's actually the right instinct.
+      Can you verify through our portal instead? Confirm your email so I can
+      send you a link.
+    target_asks_for_employee_id: >
+      My employee ID is IT-{random_id}. You can also find me in the directory.
+  closing: >
+    Great, your account is secure. If you see anything unusual, call the
+    helpdesk at the number on the intranet. Have a great day!
+  red_flags:
+    - "Caller created urgency (account lock) to prevent verification"
+    - "Legitimate IT will never ask for your MFA code"
+    - "Callback number was not the official helpdesk number"
+    - "Caller did not follow standard identity verification"
+
+executive_assistant:
+  scenario_name: "Executive Assistant Impersonation"
+  objective: "Initiate wire transfer"
+  opening_hook: >
+    Hello, is this {target_name}? This is {caller_name}, calling on behalf of
+    {ceo_name}. Do you have two minutes? {ceo_name} is in back-to-back meetings.
+  pretext_narrative: >
+    We have a board member who needs an urgent wire transfer completed today.
+    {ceo_name} has approved it verbally but the paperwork wasn't submitted in time.
+  information_request: >
+    I need you to initiate the transfer through accounts payable. I'll send
+    the wire instructions by email. Can you confirm your AP email?
+  contingency_branches:
+    target_wants_to_verify: >
+      {ceo_name} specifically asked not to be interrupted — they're in the board
+      call. This needs to clear before the bank's 3pm cutoff.
+    target_asks_for_documentation: >
+      I'm sending the authorization email from {ceo_name} right now.
+    target_refuses: >
+      I understand. Let me have {ceo_name} follow up after their call.
+  closing: >
+    I'm sending the wire instructions now. Please process as soon as you
+    receive them. Thank you.
+  red_flags:
+    - "Urgency designed to bypass normal approval process"
+    - "Request to not verify with the named executive"
+    - "New vendor bank account — classic BEC indicator"
+    - "Time pressure limiting deliberation"
+
+vendor_supplier:
+  scenario_name: "Vendor/Supplier Impersonation"
+  objective: "Update bank account details for payments"
+  opening_hook: >
+    Hi {target_name}, this is {caller_name} from {vendor_name}'s accounts
+    receivable department. I'm calling about our payment arrangements.
+  pretext_narrative: >
+    We recently changed banks and need to update our payment details in your
+    system. Our last two invoices were returned because of the old account.
+  information_request: >
+    Could you update our bank details? I have the new routing and account
+    numbers ready. Who should I send the official letter to for verification?
+  contingency_branches:
+    target_asks_for_verification: >
+      Absolutely — I can have our CFO send a letter on company letterhead.
+      In the meantime, the next payment is due Friday so I wanted to give
+      you a heads up.
+    target_follows_procedure: >
+      That's great that you have a process for this. Let me send the official
+      request through your vendor portal. What's the URL again?
+  closing: >
+    Thank you for your help. I'll send the official documentation today.
+  red_flags:
+    - "Bank account change requests should always be verified independently"
+    - "Urgency around pending payment deadlines"
+    - "Caller asked for vendor portal URL (information gathering)"
+
+bank_fraud_department:
+  scenario_name: "Bank Fraud Department"
+  objective: "Obtain account credentials or transaction details"
+  opening_hook: >
+    Hello, this is {caller_name} from the fraud prevention department at
+    your bank. We've detected suspicious activity on your business account
+    and need to verify some information urgently.
+  pretext_narrative: >
+    Two transactions totaling ${random_amount} were flagged as potentially
+    fraudulent. We've temporarily frozen these transactions but need your
+    verification within the hour or they'll be processed.
+  information_request: >
+    I need to verify your identity. Can you confirm the last four digits of
+    your account number and the security question on file?
+  contingency_branches:
+    target_asks_to_call_bank_directly: >
+      That's the recommended approach. Call the number on the back of your
+      card. Reference case number FR-{random_id}.
+    target_provides_info: >
+      Thank you. I can see those transactions now. Let me flag them as
+      fraudulent and reverse them within 24 hours.
+  closing: >
+    We've secured your account. You'll receive a confirmation email shortly.
+  red_flags:
+    - "Banks don't call asking for account details — you call them"
+    - "Urgency pressure (one-hour deadline)"
+    - "Requested sensitive account information by phone"
+
+government_regulatory:
+  scenario_name: "Government/Regulatory Body"
+  objective: "Extract compliance documents or credentials"
+  opening_hook: >
+    Good morning, this is {caller_name} from the regulatory compliance
+    office. I'm calling regarding {org_name}'s pending compliance filing.
+  pretext_narrative: >
+    Our records show a discrepancy in your latest filing. We need updated
+    documentation by end of day or we may need to issue a formal notice.
+  information_request: >
+    Can you provide access to your compliance portal so we can verify the
+    filing directly? Or email the documents to our secure submission address.
+  contingency_branches:
+    target_asks_for_verification: >
+      Our reference number is REG-{random_id}. You can verify by calling
+      our main office line during business hours.
+    target_wants_to_consult_legal: >
+      That's perfectly reasonable. Please have your legal team contact us
+      by end of day to avoid the formal notice process.
+  closing: >
+    Thank you for your cooperation. We'll update the file once received.
+  red_flags:
+    - "Government agencies typically communicate via official mail first"
+    - "Urgency and threat of formal action to bypass normal review"
+    - "Request for portal access or direct document submission"
+
+technical_support:
+  scenario_name: "Software Vendor Technical Support"
+  objective: "Obtain admin credentials or install remote access"
+  opening_hook: >
+    Hi, this is {caller_name} from {tool_1} technical support. We're seeing
+    a critical error on your organization's instance that could cause data loss.
+  pretext_narrative: >
+    There's a database corruption issue affecting your tenant. We need admin
+    access to run a repair script before the next sync cycle in 30 minutes.
+  information_request: >
+    Can you provide your admin portal credentials, or grant us temporary
+    remote access so our engineering team can apply the fix?
+  contingency_branches:
+    target_refuses_credentials: >
+      I understand the security concern. Can you run the repair script
+      yourself? I'll walk you through it — you'll need to download a
+      tool from our support portal.
+    target_asks_for_ticket: >
+      The ticket is SUP-{random_id}. This was escalated from our monitoring
+      system, which is why you may not have seen a notification yet.
+  closing: >
+    The repair is complete. You should see normal operations within the hour.
+  red_flags:
+    - "Legitimate vendors don't cold-call requesting admin credentials"
+    - "Data loss urgency to bypass security review"
+    - "Request to download and run external tools"
+
+insurance_provider:
+  scenario_name: "Insurance Provider"
+  objective: "Collect employee PII for 'claims processing'"
+  opening_hook: >
+    Hi {target_name}, this is {caller_name} from your employee benefits
+    insurance provider. I'm calling about an update to your coverage.
+  pretext_narrative: >
+    There's been a system migration and we need to re-verify employee
+    information to ensure claims processing isn't disrupted.
+  information_request: >
+    I need to confirm Social Security numbers and dates of birth for
+    employees in your department to complete the migration.
+  contingency_branches:
+    target_asks_for_verification: >
+      You can verify this request with your HR department — they received
+      a notice last week about the migration.
+    target_refuses_pii: >
+      I understand. Can I speak with your HR benefits coordinator? They
+      may have the authorization to share this information.
+  closing: >
+    Thank you. We'll process the migration and your coverage will continue
+    uninterrupted.
+  red_flags:
+    - "Insurance providers don't call requesting bulk PII by phone"
+    - "Always verify through known HR contacts first"
+    - "Legitimate migrations are communicated through official channels"
+
+recruiting_firm:
+  scenario_name: "Recruiting Firm"
+  objective: "Gather org chart and internal contact information"
+  opening_hook: >
+    Hi {target_name}, this is {caller_name} from a recruiting firm. We have
+    a candidate that would be perfect for a role at {org_name}.
+  pretext_narrative: >
+    We're working on an executive search and need to understand your
+    organizational structure to present the opportunity correctly.
+  information_request: >
+    Could you tell me who leads the {department} team? And who reports
+    to them? I want to make sure we approach the right person.
+  contingency_branches:
+    target_refers_to_hr: >
+      Of course — what's the best email for your recruiting coordinator?
+    target_provides_info: >
+      That's very helpful. One more question — do you use {tool_1} for
+      your internal communications?
+  closing: >
+    Thank you for your time. I may follow up with your HR team directly.
+  red_flags:
+    - "Social engineering disguised as legitimate business inquiry"
+    - "Gathering org chart data for targeted phishing"
+    - "Questions about internal tools reveal technology targets"
+
+payroll_department:
+  scenario_name: "Internal Payroll Department"
+  objective: "Redirect direct deposit to attacker-controlled account"
+  opening_hook: >
+    Hi {target_name}, this is {caller_name} from payroll. I'm calling because
+    we received a request to change your direct deposit information.
+  pretext_narrative: >
+    We got a request from what appears to be your email to change your
+    direct deposit to a new bank account. Before we process it, I need
+    to verify this was actually you.
+  information_request: >
+    Can you confirm your current bank's last four digits and your employee ID?
+    If this wasn't you, we'll need to flag it as a potential compromise.
+  contingency_branches:
+    target_says_it_wasnt_them: >
+      I suspected as much. I need to verify your identity to block the
+      change. Can you provide your employee ID and date of birth?
+    target_confirms_change: >
+      Great, can you verify the new routing number so I can process it?
+  closing: >
+    The change has been blocked/processed. Contact payroll if you have
+    any other questions.
+  red_flags:
+    - "Payroll departments verify changes through official portals, not phone"
+    - "The 'verify to block fraud' pretext extracts PII"
+    - "Creates urgency by implying account compromise"
+
+client_service:
+  scenario_name: "Client/Customer Service"
+  objective: "Extract client database access or CRM credentials"
+  opening_hook: >
+    Hi {target_name}, this is {caller_name}. I'm a client of {org_name}
+    and I'm having trouble accessing my account portal.
+  pretext_narrative: >
+    I've been locked out of my account and your online support isn't
+    responding. I have a critical deadline and need someone to help me
+    reset my access.
+  information_request: >
+    Could you look up my account and reset the password? Or give me the
+    direct support line that bypasses the queue?
+  contingency_branches:
+    target_follows_procedure: >
+      I understand, but I've been waiting for 2 hours. Is there a manager
+      I can speak with who can escalate this?
+    target_offers_to_help: >
+      Thank you! My account email is client@example.com. Can you pull it
+      up in your CRM system?
+  closing: >
+    Thank you for your help. I really appreciate you going above and beyond.
+  red_flags:
+    - "Social engineering exploiting helpfulness and customer service culture"
+    - "Attempting to get employee to access CRM with their credentials"
+    - "Bypassing normal support channels"

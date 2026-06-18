@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{ org_name }} — Technical Campaign Report</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Courier New', monospace; background: #0a0e1a; color: #c0c0c0; padding: 40px; font-size: 13px; }
+  .container { max-width: 960px; margin: 0 auto; }
+  h1 { font-size: 22px; color: #00ff88; margin-bottom: 4px; }
+  h2 { font-size: 16px; color: #00ff88; margin: 28px 0 12px; border-bottom: 1px solid #1a2035; padding-bottom: 6px; }
+  .meta { color: #666; margin-bottom: 24px; }
+  .banner { background: #1a1a2e; border-left: 4px solid #ffaa00; padding: 12px 16px; margin-bottom: 20px; color: #ffaa00; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid #1a2035; }
+  th { color: #888; font-weight: 500; }
+  .stat { display: inline-block; margin: 0 24px 12px 0; }
+  .stat-label { color: #888; font-size: 11px; text-transform: uppercase; }
+  .stat-value { font-size: 20px; font-weight: 700; color: #00ff88; }
+  .stat-value.warn { color: #ffaa00; }
+  .stat-value.danger { color: #ff4444; }
+  .bar { display: inline-block; height: 12px; border-radius: 2px; }
+  .bar.click { background: #ff4444; }
+  .bar.submit { background: #ff6644; }
+  .bar.report { background: #00ff88; }
+  .bar.ignore { background: #444; }
+  .rec { padding: 8px 0; border-bottom: 1px solid #111827; }
+  .rec-num { color: #00ff88; font-weight: 700; margin-right: 8px; }
+  .findings li { padding: 6px 0; }
+  .footer { text-align: center; color: #333; margin-top: 40px; font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="banner">CONFIDENTIAL — FOR AUTHORIZED SECURITY TESTING ONLY</div>
+  <h1>{{ org_name }} — Technical Campaign Report</h1>
+  <p class="meta">Generated {{ generated_at }} | Campaign ID: {{ report.campaign_id }}</p>
+
+  <h2>Campaign statistics</h2>
+  <div>
+    <div class="stat"><div class="stat-label">Targets</div><div class="stat-value">{{ report.summary_stats.total_targets|int }}</div></div>
+    <div class="stat"><div class="stat-label">Click rate</div><div class="stat-value {% if report.summary_stats.overall_click_rate > 0.3 %}danger{% elif report.summary_stats.overall_click_rate > 0.2 %}warn{% endif %}">{{ (report.summary_stats.overall_click_rate * 100)|round(1) }}%</div></div>
+    <div class="stat"><div class="stat-label">Submission rate</div><div class="stat-value {% if report.summary_stats.overall_submission_rate > 0.1 %}danger{% endif %}">{{ (report.summary_stats.overall_submission_rate * 100)|round(1) }}%</div></div>
+    <div class="stat"><div class="stat-label">Report rate</div><div class="stat-value">{{ (report.summary_stats.overall_report_rate * 100)|round(1) }}%</div></div>
+    <div class="stat"><div class="stat-label">Resilience score</div><div class="stat-value">{{ report.summary_stats.get('resilience_score', 0)|round(1) }}</div></div>
+  </div>
+
+  <h2>Response distribution</h2>
+  {% set total = report.summary_stats.total_targets|int %}
+  {% if total > 0 %}
+  <svg width="100%" height="40" viewBox="0 0 500 40">
+    {% set cw = (report.summary_stats.overall_click_rate * 500)|round %}
+    {% set sw = (report.summary_stats.overall_submission_rate * 500)|round %}
+    {% set rw = (report.summary_stats.overall_report_rate * 500)|round %}
+    {% set iw = 500 - cw - rw %}
+    <rect x="0" y="8" width="{{ cw }}" height="24" rx="2" fill="#ff4444"/>
+    <rect x="{{ cw }}" y="8" width="{{ rw }}" height="24" rx="2" fill="#00ff88"/>
+    <rect x="{{ cw + rw }}" y="8" width="{{ iw }}" height="24" rx="2" fill="#333"/>
+  </svg>
+  <p style="margin-top:6px;">
+    <span class="bar click" style="width:12px;">&nbsp;</span> Clicked
+    <span class="bar report" style="width:12px; margin-left:16px;">&nbsp;</span> Reported
+    <span class="bar ignore" style="width:12px; margin-left:16px;">&nbsp;</span> Ignored
+  </p>
+  {% endif %}
+
+  <h2>Department breakdown</h2>
+  <table>
+    <thead><tr><th>Department</th><th>Total</th><th>Clicked</th><th>Submitted</th><th>Reported</th><th>Ignored</th><th>Click rate</th><th>Report rate</th></tr></thead>
+    <tbody>
+    {% for dept in report.department_breakdown %}
+    <tr>
+      <td>{{ dept.department }}</td>
+      <td>{{ dept.total }}</td>
+      <td>{{ dept.clicked }}</td>
+      <td>{{ dept.submitted }}</td>
+      <td>{{ dept.reported }}</td>
+      <td>{{ dept.ignored }}</td>
+      <td>{{ (dept.click_rate * 100)|round(1) }}%</td>
+      <td>{{ (dept.report_rate * 100)|round(1) }}%</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Time analysis</h2>
+  <table>
+    <tr><td>Average time to click</td><td>{{ (report.time_analysis.avg_time_to_click_seconds / 60)|round(0) }} min</td></tr>
+    <tr><td>Average time to report</td><td>{{ (report.time_analysis.avg_time_to_report_seconds / 60)|round(0) }} min</td></tr>
+    <tr><td>Fastest click</td><td>{{ (report.time_analysis.fastest_click_seconds / 60)|round(0) }} min</td></tr>
+    <tr><td>Slowest click</td><td>{{ (report.time_analysis.slowest_click_seconds / 60)|round(0) }} min</td></tr>
+    <tr><td>Peak response hour</td><td>{{ report.time_analysis.peak_response_hour }}:00</td></tr>
+  </table>
+
+  <h2>Risk indicators</h2>
+  <ul class="findings">
+    {% for risk in report.top_risk_indicators %}
+    <li style="color:#ff4444;">{{ risk }}</li>
+    {% endfor %}
+  </ul>
+
+  <h2>Positive behaviors</h2>
+  <ul class="findings">
+    {% for pos in report.positive_behaviors %}
+    <li style="color:#00ff88;">{{ pos }}</li>
+    {% endfor %}
+  </ul>
+
+  <h2>Recommendations</h2>
+  {% for rec in risk_score.recommendations %}
+  <div class="rec"><span class="rec-num">{{ loop.index }}.</span>{{ rec }}</div>
+  {% endfor %}
+
+  <div class="footer">
+    ShadowMind Technical Report | CONFIDENTIAL | FOR AUTHORIZED TESTING ONLY
+  </div>
+</div>
+</body>
+</html>

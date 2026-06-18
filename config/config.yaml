@@ -1,0 +1,100 @@
+# ShadowMind Configuration
+# Modify these settings to customize platform behavior
+
+platform:
+  name: "ShadowMind"
+  version: "1.0.0"
+  mode: "demo"  # "demo" | "production"
+
+# ─────────────────────────────────────────────────────────
+# AI Generation
+# ─────────────────────────────────────────────────────────
+ai:
+  provider: "anthropic"
+  model: "claude-opus-4-5"
+  max_tokens: 2048
+  temperature: 0.7
+  # Fallback to template generation if API unavailable
+  fallback_to_templates: true
+
+# ─────────────────────────────────────────────────────────
+# OSINT Collection
+# ─────────────────────────────────────────────────────────
+osint:
+  use_mock_data: true  # Set false for real collection (requires additional setup)
+  mock_company: "AcmeCorp"
+  mock_domain: "acmecorp.com"
+  rate_limit_seconds: 2.0  # Delay between requests in non-mock mode
+  respect_robots_txt: true  # Always true; never override
+
+# ─────────────────────────────────────────────────────────
+# Campaign Defaults
+# ─────────────────────────────────────────────────────────
+campaigns:
+  default_personalization_level: "medium"  # low | medium | high
+  allowed_campaign_types:
+    - email
+    - vishing
+    - sms
+  prohibited_scenario_types:
+    - health_emergency
+    - family_crisis
+    - death_notification
+    - romantic_exploitation
+    - addiction_exploitation
+  max_targets_per_campaign: 1000
+  simulation_response_delay_seconds: 0  # 0 = instant for demo
+
+# ─────────────────────────────────────────────────────────
+# Simulation Response Distribution (Demo Mode)
+# ─────────────────────────────────────────────────────────
+simulation:
+  click_rate: 0.30        # 30% click the link
+  submission_rate: 0.15   # 15% submit credentials
+  report_rate: 0.20       # 20% report to security (good!)
+  ignore_rate: 0.35       # 35% ignore
+  # Time-to-respond distribution (seconds)
+  response_time:
+    min: 120      # 2 minutes
+    max: 86400    # 24 hours
+    peak_hour: 10  # Most clicks happen around 10am
+
+# ─────────────────────────────────────────────────────────
+# Risk Scoring
+# ─────────────────────────────────────────────────────────
+risk_scoring:
+  weights:
+    click_rate: 0.35
+    submission_rate: 0.40
+    report_rate: -0.15   # Negative: reporting is good, reduces score
+    ignore_rate: -0.10   # Slightly reduces score (neutral behavior)
+  thresholds:
+    low: 25
+    medium: 50
+    high: 70
+    critical: 85
+
+# ─────────────────────────────────────────────────────────
+# Authorization
+# ─────────────────────────────────────────────────────────
+authorization:
+  max_disclosure_days: 30
+  token_storage_dir: "./auth_tokens"
+  require_valid_token: true  # Set false ONLY for unit testing
+
+# ─────────────────────────────────────────────────────────
+# Reporting
+# ─────────────────────────────────────────────────────────
+reporting:
+  output_dir: "./reports"
+  include_individual_data: false  # Aggregate only by default
+  logo_path: null  # Path to org logo for reports
+
+# ─────────────────────────────────────────────────────────
+# Logging
+# ─────────────────────────────────────────────────────────
+logging:
+  level: "INFO"
+  log_file: "./shadowmind.log"
+  audit_log_file: "./audit.log"
+  format: "%(asctime)s [%(levelname)s] %(name)s: %(message)s"

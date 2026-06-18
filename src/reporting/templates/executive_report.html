@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{ org_name }} — Executive Security Awareness Report</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0e1a; color: #e0e0e0; padding: 40px; }
+  .container { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 28px; margin-bottom: 8px; }
+  h2 { font-size: 20px; color: #00ff88; margin: 32px 0 16px; border-bottom: 1px solid #1a2035; padding-bottom: 8px; }
+  .subtitle { color: #888; font-size: 14px; margin-bottom: 32px; }
+  .banner { background: #1a1a2e; border-left: 4px solid #ffaa00; padding: 16px 20px; margin-bottom: 24px; font-size: 13px; color: #ffaa00; }
+  .gauge-container { text-align: center; margin: 24px 0; }
+  .gauge-label { font-size: 14px; color: #888; margin-top: 8px; }
+  .gauge-score { font-size: 48px; font-weight: 700; }
+  .gauge-score.low { color: #00ff88; }
+  .gauge-score.medium { color: #ffaa00; }
+  .gauge-score.high { color: #ff6644; }
+  .gauge-score.critical { color: #ff4444; }
+  .risk-badge { display: inline-block; padding: 4px 16px; border-radius: 4px; font-size: 14px; font-weight: 600; }
+  .risk-badge.LOW { background: #0a3020; color: #00ff88; }
+  .risk-badge.MEDIUM { background: #3a2a00; color: #ffaa00; }
+  .risk-badge.HIGH { background: #3a1500; color: #ff6644; }
+  .risk-badge.CRITICAL { background: #3a0000; color: #ff4444; }
+  .findings { list-style: none; padding: 0; }
+  .findings li { padding: 10px 16px; margin: 6px 0; background: #111827; border-radius: 6px; font-size: 14px; border-left: 3px solid #ff4444; }
+  .findings li.positive { border-left-color: #00ff88; }
+  .heatmap { width: 100%; border-collapse: collapse; margin: 16px 0; }
+  .heatmap th, .heatmap td { padding: 10px 14px; text-align: left; font-size: 13px; border-bottom: 1px solid #1a2035; }
+  .heatmap th { color: #888; font-weight: 500; }
+  .score-cell { font-weight: 600; text-align: center; border-radius: 4px; padding: 6px 12px; }
+  .recs { list-style: decimal; padding-left: 20px; }
+  .recs li { padding: 8px 0; font-size: 14px; line-height: 1.5; }
+  .benchmark { font-size: 13px; color: #888; margin: 4px 0; }
+  .sig-block { margin-top: 48px; padding-top: 24px; border-top: 1px solid #1a2035; font-size: 13px; color: #666; }
+  .footer { text-align: center; font-size: 11px; color: #444; margin-top: 40px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="banner">FOR AUTHORIZED SECURITY TESTING ONLY — This report contains simulated campaign results.</div>
+  <h1>{{ org_name }} — Security Awareness Report</h1>
+  <p class="subtitle">Executive Summary | Generated {{ generated_at }}</p>
+
+  <h2>Overall human risk score</h2>
+  <div class="gauge-container">
+    <svg width="200" height="120" viewBox="0 0 200 120">
+      <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#1a2035" stroke-width="12" stroke-linecap="round"/>
+      {% set angle = risk_score.overall_score / 100 * 180 %}
+      {% set rad = (180 - angle) * 3.14159 / 180 %}
+      {% set ex = 100 + 80 * (-1 * rad|float).__cos__() if false else 100 %}
+      <circle cx="100" cy="100" r="4" fill="{% if risk_score.risk_level == 'LOW' %}#00ff88{% elif risk_score.risk_level == 'MEDIUM' %}#ffaa00{% elif risk_score.risk_level == 'HIGH' %}#ff6644{% else %}#ff4444{% endif %}"/>
+    </svg>
+    <div class="gauge-score {{ risk_score.risk_level|lower }}">{{ risk_score.overall_score|round(1) }}</div>
+    <div><span class="risk-badge {{ risk_score.risk_level }}">{{ risk_score.risk_level }}</span></div>
+    <div class="gauge-label">Human Risk Score (0 = lowest risk, 100 = highest risk)</div>
+  </div>
+
+  <h2>Key findings</h2>
+  <ul class="findings">
+    {% for risk in report.top_risk_indicators %}
+    <li>{{ risk }}</li>
+    {% endfor %}
+    {% for pos in report.positive_behaviors %}
+    <li class="positive">{{ pos }}</li>
+    {% endfor %}
+  </ul>
+
+  <h2>Department risk heatmap</h2>
+  <table class="heatmap">
+    <thead><tr><th>Department</th><th>Targets</th><th>Click rate</th><th>Report rate</th><th>Risk score</th></tr></thead>
+    <tbody>
+    {% for dept in report.department_breakdown %}
+    <tr>
+      <td>{{ dept.department }}</td>
+      <td>{{ dept.total }}</td>
+      <td>{{ (dept.click_rate * 100)|round(1) }}%</td>
+      <td>{{ (dept.report_rate * 100)|round(1) }}%</td>
+      <td>
+        {% set ds = risk_score.department_scores.get(dept.department, 0) %}
+        <span class="score-cell" style="background: {% if ds < 25 %}#0a3020; color:#00ff88{% elif ds < 50 %}#3a2a00; color:#ffaa00{% elif ds < 70 %}#3a1500; color:#ff6644{% else %}#3a0000; color:#ff4444{% endif %}">{{ ds|round(1) }}</span>
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Industry benchmark comparison</h2>
+  {% for metric, note in risk_score.benchmark_comparison.items() %}
+  <p class="benchmark"><strong>{{ metric|replace('_', ' ')|title }}:</strong> {{ note }}</p>
+  {% endfor %}
+
+  <h2>Recommendations</h2>
+  <ol class="recs">
+    {% for rec in risk_score.recommendations %}
+    <li>{{ rec }}</li>
+    {% endfor %}
+  </ol>
+
+  <div class="sig-block">
+    <p>Prepared for: Chief Information Security Officer, {{ org_name }}</p>
+    <p>Signature: ___________________________</p>
+    <p>Date: ___________________________</p>
+  </div>
+
+  <div class="footer">
+    ShadowMind Security Awareness Intelligence Platform | FOR AUTHORIZED TESTING ONLY
+  </div>
+</div>
+</body>
+</html>
